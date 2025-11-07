@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransportConnect - Plateforme de Transport au Burundi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Page de Connexion -->
+    <div id="loginPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>🚗 TransportConnect</h1>
+                <p>Votre plateforme de transport au Burundi</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <h2>Connexion</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+                <p class="auth-switch">
+                    Pas encore de compte ? 
+                    <a href="#" id="showRegister">S'inscrire</a>
+                </p>
+                <div id="loginError" class="error-message"></div>
+                <div class="info-message">
+                    <p><strong>Compte Admin par défaut:</strong></p>
+                    <p>Email: admin@transportconnect.bi</p>
+                    <p>Mot de passe: admin123</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page d'Inscription -->
+    <div id="registerPage" class="auth-page" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>🚗 TransportConnect</h1>
+                <p>Créez votre compte</p>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <h2>Inscription</h2>
+                <div class="form-group">
+                    <label for="registerName">Nom complet</label>
+                    <input type="text" id="registerName" required placeholder="Jean Niyonzima">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" required placeholder="••••••••" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="registerConfirmPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+                <p class="auth-switch">
+                    Déjà un compte ? 
+                    <a href="#" id="showLogin">Se connecter</a>
+                </p>
+                <div id="registerError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Principale -->
+    <div id="mainApp" style="display: none;">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>🚗 TransportConnect</h1>
+                </div>
+                <div class="nav-user">
+                    <button id="themeToggle" class="btn btn-theme" title="Changer le thème">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                    <span id="userName" class="user-name"></span>
+                    <button id="receiptsBtn" class="btn btn-info" style="display: none;">📋 Mes Reçus</button>
+                    <button id="adminPanelBtn" class="btn btn-info" style="display: none;">⚙️ Panel Admin</button>
+                    <button id="backToMainBtn" class="btn btn-secondary" style="display: none;">🏠 Accueil</button>
+                    <button id="logoutBtn" class="btn btn-secondary">Déconnexion</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenu Principal -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Interface Admin -->
+                <div id="adminInterface">
+                    <!-- En-tête avec statistiques -->
+                    <div class="stats-section">
+                        <div class="stat-card">
+                            <div class="stat-icon">🚗</div>
+                            <div class="stat-info">
+                                <h3 id="statTotal">0</h3>
+                                <p>Total Transports</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚙</div>
+                            <div class="stat-info">
+                                <h3 id="statVehicules">0</h3>
+                                <p>Véhicules</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <h3 id="statDisponibles">0</h3>
+                                <p>Disponibles</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⛴️</div>
+                            <div class="stat-info">
+                                <h3 id="statMaritimes">0</h3>
+                                <p>Maritimes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section d'ajout -->
+                    <div class="add-section">
+                        <h2>Ajouter un moyen de transport</h2>
+                        <form id="transportForm" class="transport-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="transportName">Nom du véhicule</label>
+                                    <input type="text" id="transportName" required placeholder="Ex: Toyota Land Cruiser">
+                                </div>
+                                <div class="form-group">
+                                    <label for="transportCategory">Catégorie</label>
+                                    <select id="transportCategory" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="vehicule">Véhicule</option>
+                                        <option value="maritime">Maritime/Fluvial</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="transportType">Type</label>
+                                    <input type="text" id="transportType" required placeholder="Ex: 4x4, SUV, Minibus, Ferry">
+                                </div>
+                                <div class="form-group">
+                                    <label for="transportVille">Ville</label>
+                                    <select id="transportVille" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="Bujumbura">Bujumbura</option>
+                                        <option value="Gitega">Gitega</option>
+                                        <option value="Ngozi">Ngozi</option>
+                                        <option value="Muyinga">Muyinga</option>
+                                        <option value="Rutana">Rutana</option>
+                                        <option value="Ruyigi">Ruyigi</option>
+                                        <option value="Cankuzo">Cankuzo</option>
+                                        <option value="Karuzi">Karuzi</option>
+                                        <option value="Bururi">Bururi</option>
+                                        <option value="Makamba">Makamba</option>
+                                        <option value="Rumonge">Rumonge</option>
+                                        <option value="Muramvya">Muramvya</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="transportCapacite">Capacité (personnes)</label>
+                                    <input type="number" id="transportCapacite" required min="1" placeholder="Ex: 7">
+                                </div>
+                                <div class="form-group">
+                                    <label for="transportDisponible">Disponibilité</label>
+                                    <select id="transportDisponible" required>
+                                        <option value="true">Disponible</option>
+                                        <option value="false">Non disponible</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="transportDescription">Description</label>
+                                <textarea id="transportDescription" rows="3" placeholder="Description du moyen de transport..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <span id="submitBtnText">Ajouter le transport</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Annuler</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Filtres -->
+                    <div class="filter-section">
+                        <h2>Liste des transports</h2>
+                        <div class="filters">
+                            <input type="text" id="searchInput" placeholder="🔍 Rechercher un transport...">
+                            <select id="filterCategory">
+                                <option value="">Toutes les catégories</option>
+                                <option value="vehicule">Véhicule</option>
+                                <option value="maritime">Maritime/Fluvial</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Liste des transports -->
+                    <div id="transportsList" class="transports-list">
+                        <!-- Les transports seront ajoutés ici dynamiquement -->
+                    </div>
+
+                    <!-- Message vide -->
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <h3>Aucun transport enregistré</h3>
+                        <p>Commencez par ajouter votre premier moyen de transport !</p>
+                    </div>
+                </div>
+
+                <!-- Interface Client -->
+                <div id="clientInterface" style="display: none;">
+                    <div class="filter-section">
+                        <h2>Véhicules disponibles</h2>
+                        <div class="filters">
+                            <input type="text" id="clientSearchInput" placeholder="🔍 Rechercher un véhicule...">
+                            <select id="clientFilterCategory">
+                                <option value="">Toutes les catégories</option>
+                                <option value="vehicule">Véhicule</option>
+                                <option value="maritime">Maritime/Fluvial</option>
+                            </select>
+                            <select id="clientFilterVille">
+                                <option value="">Toutes les villes</option>
+                                <option value="Bujumbura">Bujumbura</option>
+                                <option value="Gitega">Gitega</option>
+                                <option value="Ngozi">Ngozi</option>
+                                <option value="Muyinga">Muyinga</option>
+                                <option value="Rutana">Rutana</option>
+                                <option value="Ruyigi">Ruyigi</option>
+                                <option value="Cankuzo">Cankuzo</option>
+                                <option value="Karuzi">Karuzi</option>
+                                <option value="Bururi">Bururi</option>
+                                <option value="Makamba">Makamba</option>
+                                <option value="Rumonge">Rumonge</option>
+                                <option value="Muramvya">Muramvya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="clientTransportsList" class="transports-list">
+                        <!-- Les transports disponibles seront affichés ici -->
+                    </div>
+                </div>
+
+                <!-- Section de réservation -->
+                <div id="bookingSection" style="display: none;">
+                    <div class="add-section">
+                        <h2>Réserver un véhicule</h2>
+                        <form id="bookingForm" class="transport-form">
+                            <div class="form-group">
+                                <label for="bookingVehicle">Véhicule sélectionné</label>
+                                <input type="text" id="bookingVehicle" readonly>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookingPassengers">Nombre de personnes</label>
+                                    <input type="number" id="bookingPassengers" required min="1" placeholder="Ex: 5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookingDuration">Durée (heures)</label>
+                                    <input type="number" id="bookingDuration" required min="1" placeholder="Ex: 4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingAddress">Adresse de destination</label>
+                                <input type="text" id="bookingAddress" required placeholder="Ex: Avenue de l'Indépendance, Bujumbura">
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingObjective">Objectif du déplacement</label>
+                                <textarea id="bookingObjective" rows="3" required placeholder="Ex: Déplacement professionnel à Gitega"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+                                <button type="button" class="btn btn-secondary" id="cancelBookingBtn">Annuler</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Panel Admin - Demandes -->
+                <div id="adminPanel" style="display: none;">
+                    <div class="filter-section">
+                        <h2>Demandes de réservation</h2>
+                    </div>
+                    <div id="adminRequestsList" class="transports-list">
+                        <!-- Les demandes seront affichées ici -->
+                    </div>
+                </div>
+
+                <!-- Section Reçus -->
+                <div id="receiptsSection" style="display: none;">
+                    <div class="filter-section">
+                        <h2>Mes Reçus</h2>
+                        <div class="filters">
+                            <input type="text" id="receiptsSearchInput" placeholder="🔍 Rechercher dans les reçus...">
+                            <select id="receiptsStatusFilter">
+                                <option value="">Tous les statuts</option>
+                                <option value="en_attente">En attente</option>
+                                <option value="validee">Validée</option>
+                                <option value="rejetee">Rejetée</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="receiptsList" class="transports-list">
+                        <!-- Les reçus seront affichés ici -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
